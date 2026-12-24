@@ -1,0 +1,165 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#087443">
+
+<meta name="description" content="SMARTSTUDY GH - Ghana curriculum learning platform">
+
+<title>SMARTSTUDY GH</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8f5;color:#18372a}
+
+header{background:#087443;color:white;text-align:center;padding:35px 15px;border-radius:0 0 25px 25px}
+
+.logo{font-size:48px}
+
+h1{margin:8px 0;color:#fff}
+
+header p{margin:6px}
+
+main{padding:20px;max-width:650px;margin:auto}
+
+h2{color:#087443}
+
+.intro{background:white;padding:18px;border-radius:16px;margin:18px 0;box-shadow:0 3px 12px #0000000c}
+
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+
+.level{border:0;border-radius:15px;padding:23px 10px;background:white;box-shadow:0 3px 12px #00000012;font-size:16px;font-weight:bold;color:#087443;cursor:pointer}
+
+.level span{display:block;font-size:32px;margin-bottom:9px}
+
+.level:active{background:#e0f4e8}
+
+#classes{display:none;margin-top:22px}
+
+.class-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.class-btn{padding:15px;border:1px solid #c8dfd0;border-radius:12px;background:white;color:#087443;font-weight:bold}
+
+.ai{margin-top:22px;padding:20px;background:#102c64;color:white;border-radius:18px;text-align:center}
+
+.ai button{background:#4a91ff;color:white;border:0;padding:12px 22px;border-radius:10px;font-weight:bold}
+
+footer{text-align:center;padding:25px;color:#62766b;font-size:13px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">📚</div>
+
+<h1>SMARTSTUDY GH</h1>
+
+<p>Learn Today. Lead Tomorrow.</p>
+
+<p>Welcome to your learning journey!</p>
+
+</header>
+
+<main>
+
+<div class="intro">
+
+<h2>Akwaaba! 👋</h2>
+
+<p>Explore lessons, build knowledge and prepare for your future with SMARTSTUDY GH.</p>
+
+</div>
+
+<h2>Choose your learning level</h2>
+
+<div class="levels">
+
+<button class="level" onclick="showClasses('Preschool')"><span>🧸</span>Preschool</button>
+
+<button class="level" onclick="showClasses('Primary')"><span>📖</span>Primary School</button>
+
+<button class="level" onclick="showClasses('JHS')"><span>🎓</span>Junior High School</button>
+
+<button class="level" onclick="showClasses('SHS')"><span>🏫</span>Senior High School</button>
+
+</div>
+
+<section id="classes">
+
+<h2 id="levelTitle"></h2>
+
+<div id="classList" class="class-list"></div>
+
+</section>
+
+<section class="ai">
+
+<div style="font-size:35px">✳</div>
+
+<h2 style="color:white">Ask AI Tutor</h2>
+
+<p>Your intelligent learning companion.</p>
+
+<button onclick="alert('AI Tutor connection will be added in the next development stage!')">Open AI Tutor</button>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>Created by Afedi Eric Martey</p>
+
+<p>SMARTSTUDY GH © 2026</p>
+
+</footer>
+
+<script>
+
+function showClasses(level){
+
+ const data={
+
+  Preschool:['Nursery 1','Nursery 2','Kindergarten 1','Kindergarten 2'],
+
+  Primary:['Primary 1','Primary 2','Primary 3','Primary 4','Primary 5','Primary 6'],
+
+  JHS:['JHS 1','JHS 2','JHS 3'],
+
+  SHS:['SHS 1','SHS 2','SHS 3']
+
+ };
+
+ document.getElementById('classes').style.display='block';
+
+ document.getElementById('levelTitle').textContent=level+' Classes';
+
+ document.getElementById('classList').innerHTML=data[level].map(c=>'<button class="class-btn" onclick="selectClass(\''+c+'\')">'+c+'</button>').join('');
+
+}
+
+function selectClass(name){
+
+ alert(name+' selected! Subjects and lessons will be added next.');
+
+}
+
+</script>
+
+</body>
+
+</html>
