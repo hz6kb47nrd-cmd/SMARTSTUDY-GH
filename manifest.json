@@ -1,0 +1,47 @@
+
+
+{
+
+  "name": "SMARTSTUDY GH",
+
+  "short_name": "SmartStudy",
+
+  "description": "Learn Today. Lead Tomorrow. Ghana's curriculum-based learning platform.",
+
+  "start_url": "./index.html",
+
+  "scope": "./",
+
+  "display": "standalone",
+
+  "orientation": "portrait",
+
+  "background_color": "#087443",
+
+  "theme_color": "#087443",
+
+  "icons": [
+
+    {
+
+      "src": "icon-192.png",
+
+      "sizes": "192x192",
+
+      "type": "image/png"
+
+    },
+
+    {
+
+      "src": "icon-512.png",
+
+      "sizes": "512x512",
+
+      "type": "image/png"
+
+    }
+
+  ]
+
+}
