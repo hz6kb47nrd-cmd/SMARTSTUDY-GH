@@ -12,49 +12,61 @@
 
 <meta name="theme-color" content="#087443">
 
-<meta name="description" content="SMARTSTUDY GH - Ghana curriculum learning platform">
-
 <title>SMARTSTUDY GH</title>
+
 <link rel="manifest" href="manifest.json">
+
 <style>
 
 *{box-sizing:border-box}
 
-body{margin:0;font-family:Arial,sans-serif;background:#f4f8f5;color:#18372a}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8f5;color:#183529}
 
-header{background:#087443;color:white;text-align:center;padding:35px 15px;border-radius:0 0 25px 25px}
+header{background:#087443;color:white;padding:20px;text-align:center}
 
-.logo{font-size:48px}
+.logo{font-size:25px;font-weight:bold}
 
-h1{margin:8px 0;color:#fff}
+.tag{font-size:13px;margin-top:7px}
 
-header p{margin:6px}
-
-main{padding:20px;max-width:650px;margin:auto}
+main{padding:18px;max-width:650px;margin:auto}
 
 h2{color:#087443}
 
-.intro{background:white;padding:18px;border-radius:16px;margin:18px 0;box-shadow:0 3px 12px #0000000c}
+.welcome{background:#e1f2e7;border-radius:18px;padding:24px;text-align:center;margin:15px 0}
 
-.levels{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.welcome h1{font-size:27px;margin:8px}
 
-.level{border:0;border-radius:15px;padding:23px 10px;background:white;box-shadow:0 3px 12px #00000012;font-size:16px;font-weight:bold;color:#087443;cursor:pointer}
+button{border:0;border-radius:12px;padding:15px;background:#087443;color:white;font-size:16px;font-weight:bold;width:100%;margin:7px 0;cursor:pointer}
 
-.level span{display:block;font-size:32px;margin-bottom:9px}
+button:active{opacity:.8}
 
-.level:active{background:#e0f4e8}
+.secondary{background:#dcece2;color:#087443}
 
-#classes{display:none;margin-top:22px}
+.card{background:white;padding:17px;border-radius:14px;margin:11px 0;box-shadow:0 2px 9px #0000000c}
 
-.class-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card button{margin-bottom:0}
 
-.class-btn{padding:15px;border:1px solid #c8dfd0;border-radius:12px;background:white;color:#087443;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-.ai{margin-top:22px;padding:20px;background:#102c64;color:white;border-radius:18px;text-align:center}
+.grid button{min-height:85px}
 
-.ai button{background:#4a91ff;color:white;border:0;padding:12px 22px;border-radius:10px;font-weight:bold}
+.hidden{display:none}
 
-footer{text-align:center;padding:25px;color:#62766b;font-size:13px}
+.back{background:#e5eee8;color:#087443;width:auto;padding:10px 18px}
+
+.small{font-size:13px;color:#64776c}
+
+footer{text-align:center;padding:25px;color:#718077;font-size:12px}
+
+.lesson{line-height:1.7}
+
+.option{background:#edf5ef;color:#183529;text-align:left}
+
+.correct{background:#168447;color:white}
+
+.wrong{background:#b52b35;color:white}
+
+input,textarea{width:100%;padding:13px;border:1px solid #ccd9cf;border-radius:10px;font-size:16px;margin:8px 0}
 
 </style>
 
@@ -64,57 +76,135 @@ footer{text-align:center;padding:25px;color:#62766b;font-size:13px}
 
 <header>
 
-<div class="logo">📚</div>
+<div class="logo">🇬🇭 SMARTSTUDY GH</div>
 
-<h1>SMARTSTUDY GH</h1>
-
-<p>Learn Today. Lead Tomorrow.</p>
-
-<p>Welcome to your learning journey!</p>
+<div class="tag">Learn Today. Lead Tomorrow.</div>
 
 </header>
 
 <main>
 
-<div class="intro">
+<section id="home">
 
-<h2>Akwaaba! 👋</h2>
+<div class="welcome">
 
-<p>Explore lessons, build knowledge and prepare for your future with SMARTSTUDY GH.</p>
+<div style="font-size:42px">📚</div>
+
+<h1>Akwaaba!</h1>
+
+<h2>Welcome to SMARTSTUDY GH</h2>
+
+<p>Your learning journey starts here.</p>
+
+<p class="small">Quality education for every Ghanaian learner.</p>
 
 </div>
 
 <h2>Choose your learning level</h2>
 
-<div class="levels">
+<div id="levels" class="grid"></div>
 
-<button class="level" onclick="showClasses('Preschool')"><span>🧸</span>Preschool</button>
+<div class="card">
 
-<button class="level" onclick="showClasses('Primary')"><span>📖</span>Primary School</button>
+<h3>🤖 AI Tutor</h3>
 
-<button class="level" onclick="showClasses('JHS')"><span>🎓</span>Junior High School</button>
+<p>Get help with your school subjects.</p>
 
-<button class="level" onclick="showClasses('SHS')"><span>🏫</span>Senior High School</button>
+<button onclick="showTutor()">Open AI Tutor</button>
 
 </div>
 
-<section id="classes">
+</section>
+
+<section id="classes" class="hidden">
+
+<button class="back" onclick="goHome()">← Home</button>
 
 <h2 id="levelTitle"></h2>
 
-<div id="classList" class="class-list"></div>
+<p>Select your class.</p>
+
+<div id="classList" class="grid"></div>
 
 </section>
 
-<section class="ai">
+<section id="subjects" class="hidden">
 
-<div style="font-size:35px">✳</div>
+<button class="back" onclick="showClasses()">← Classes</button>
 
-<h2 style="color:white">Ask AI Tutor</h2>
+<h2 id="classTitle"></h2>
 
-<p>Your intelligent learning companion.</p>
+<p>Choose a subject to study.</p>
 
-<button onclick="alert('AI Tutor connection will be added in the next development stage!')">Open AI Tutor</button>
+<div id="subjectList"></div>
+
+</section>
+
+<section id="topics" class="hidden">
+
+<button class="back" onclick="showSubjects()">← Subjects</button>
+
+<h2 id="subjectTitle"></h2>
+
+<p>Select a lesson topic.</p>
+
+<div id="topicList"></div>
+
+</section>
+
+<section id="lesson" class="hidden">
+
+<button class="back" onclick="showTopics()">← Topics</button>
+
+<h2 id="lessonTitle"></h2>
+
+<div class="card lesson" id="lessonContent"></div>
+
+<button onclick="startQuiz()">Practise questions</button>
+
+</section>
+
+<section id="quiz" class="hidden">
+
+<button class="back" onclick="showLesson()">← Lesson</button>
+
+<h2>Practice questions</h2>
+
+<div class="card">
+
+<p id="question"></p>
+
+<div id="answers"></div>
+
+<p id="feedback"></p>
+
+<p id="score"></p>
+
+<button id="next" class="hidden" onclick="nextQuestion()">Next question →</button>
+
+</div>
+
+</section>
+
+<section id="tutor" class="hidden">
+
+<button class="back" onclick="goHome()">← Home</button>
+
+<h2>🤖 SMARTSTUDY AI Tutor</h2>
+
+<div class="card">
+
+<p>Welcome! Ask a question about your studies.</p>
+
+<p class="small">This is the tutor interface. Live AI responses will be connected in a later development stage.</p>
+
+<textarea id="tutorQuestion" rows="4" placeholder="Type your school question here..."></textarea>
+
+<button onclick="askTutor()">Submit question</button>
+
+<div id="tutorReply"></div>
+
+</div>
 
 </section>
 
@@ -122,39 +212,393 @@ footer{text-align:center;padding:25px;color:#62766b;font-size:13px}
 
 <footer>
 
-<p>Created by Afedi Eric Martey</p>
+SMARTSTUDY GH 🇬🇭<br>
 
-<p>SMARTSTUDY GH © 2026</p>
+Created by Afedi Eric Martey<br>
+
+Learn Today. Lead Tomorrow.
 
 </footer>
 
 <script>
 
-function showClasses(level){
+const curriculum = {
 
- const data={
+"Preschool":{
 
-  Preschool:['Nursery 1','Nursery 2','Kindergarten 1','Kindergarten 2'],
+classes:["Nursery 1","Nursery 2","Kindergarten 1","Kindergarten 2"],
 
-  Primary:['Primary 1','Primary 2','Primary 3','Primary 4','Primary 5','Primary 6'],
+subjects:["Language and Literacy","Numeracy","Our World and Our People","Creative Activities"]
 
-  JHS:['JHS 1','JHS 2','JHS 3'],
+},
 
-  SHS:['SHS 1','SHS 2','SHS 3']
+"Primary":{
 
- };
+classes:["Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Primary 6"],
 
- document.getElementById('classes').style.display='block';
+subjects:["English Language","Mathematics","Science","Our World and Our People","Computing","Creative Arts","Religious and Moral Education","Ghanaian Language"]
 
- document.getElementById('levelTitle').textContent=level+' Classes';
+},
 
- document.getElementById('classList').innerHTML=data[level].map(c=>'<button class="class-btn" onclick="selectClass(\''+c+'\')">'+c+'</button>').join('');
+"Junior High School":{
+
+classes:["JHS 1","JHS 2","JHS 3"],
+
+subjects:["English Language","Mathematics","Integrated Science","Social Studies","Computing","Career Technology","Creative Arts and Design","Religious and Moral Education","Ghanaian Language"]
+
+},
+
+"Senior High School":{
+
+classes:["SHS 1","SHS 2","SHS 3"],
+
+subjects:["English Language","Core Mathematics","Integrated Science","Social Studies","ICT","Elective Mathematics","Physics","Chemistry","Biology","Economics"]
 
 }
 
-function selectClass(name){
+};
 
- alert(name+' selected! Subjects and lessons will be added next.');
+const lessonData = {
+
+"Mathematics":[
+
+["Sets and their meanings","A set is a well-defined collection of objects. The objects in a set are called elements. Example: A = {1, 2, 3, 4}. The number 2 is an element of A."],
+
+["Operations on sets","Union combines all elements in two sets. Intersection contains elements common to both sets. Example: A={1,2,3}, B={3,4,5}. A ∪ B={1,2,3,4,5}. A ∩ B={3}."],
+
+["Integers","Integers are whole numbers including negative numbers, zero and positive numbers. Examples: -3, -2, -1, 0, 1, 2, 3."]
+
+],
+
+"English Language":[
+
+["Parts of Speech","Words are grouped according to their functions. Nouns name people, places, animals or things. Verbs express actions or states. Adjectives describe nouns."],
+
+["Nouns","A noun is a naming word. Examples include teacher, Accra, book and Ghana."],
+
+["Verbs","A verb is a word that expresses an action or state. Examples: run, eat, write and think."]
+
+],
+
+"Integrated Science":[
+
+["Living and Non-living Things","Living things carry out life processes such as nutrition, respiration, growth, reproduction and excretion. Non-living things do not carry out these processes."],
+
+["Safety in the Laboratory","Always follow instructions, wear appropriate protective equipment and handle laboratory materials carefully. Never taste unknown chemicals."]
+
+],
+
+"Science":[
+
+["Living Things","Living things grow, reproduce, respire and need nutrients to survive."],
+
+["The Human Body","The human body contains different organ systems which work together to keep us alive."]
+
+],
+
+"Social Studies":[
+
+["Map Reading","A map is a representation of an area on a flat surface. Maps use symbols, keys and scales to communicate information."],
+
+["Tourism in Ghana","Tourism involves visiting places for leisure, education or other purposes. Ghana has cultural, historical and natural tourist attractions."]
+
+],
+
+"Computing":[
+
+["Introduction to Computers","A computer is an electronic device that receives data, processes it and produces information."],
+
+["Input and Output Devices","A keyboard and mouse are input devices. A monitor and printer are output devices."]
+
+],
+
+"Core Mathematics":[
+
+["Sets","A set is a collection of well-defined objects. Sets can be represented using braces."],
+
+["Algebra","Algebra uses letters and symbols to represent unknown numbers and relationships."]
+
+],
+
+"Physics":[
+
+["Measurement","Measurement is the process of determining the size or amount of a physical quantity using an instrument and a unit."],
+
+["Motion","Motion is a change in the position of an object with time."]
+
+],
+
+"Biology":[
+
+["Cells","The cell is the basic structural and functional unit of life."],
+
+["Nutrition","Nutrition is the process by which organisms obtain and use food."]
+
+],
+
+"Chemistry":[
+
+["Matter","Matter is anything that has mass and occupies space."],
+
+["Elements and Compounds","An element contains one type of atom. A compound contains two or more elements chemically combined."]
+
+]
+
+};
+
+let level="", schoolClass="", subject="", topic="";
+
+let questionIndex=0, points=0;
+
+const quizzes=[
+
+{q:"What is a set?",a:["A collection of well-defined objects","A type of animal","A place to sleep"],correct:0},
+
+{q:"Which of these is an integer?",a:["2.5","-4","3/4"],correct:1},
+
+{q:"What is 5 + 7?",a:["10","11","12"],correct:2},
+
+{q:"Which word is a noun?",a:["Run","Beautiful","Teacher"],correct:2}
+
+];
+
+function show(id){
+
+["home","classes","subjects","topics","lesson","quiz","tutor"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+
+document.getElementById(id).classList.remove("hidden");
+
+window.scrollTo(0,0);
+
+}
+
+function goHome(){show("home")}
+
+function showClasses(){show("classes")}
+
+function showSubjects(){show("subjects")}
+
+function showTopics(){show("topics")}
+
+function showLesson(){show("lesson")}
+
+Object.keys(curriculum).forEach(name=>{
+
+let b=document.createElement("button");
+
+b.textContent=name;
+
+b.onclick=()=>selectLevel(name);
+
+document.getElementById("levels").appendChild(b);
+
+});
+
+function selectLevel(name){
+
+level=name;
+
+document.getElementById("levelTitle").textContent=name;
+
+let list=document.getElementById("classList");
+
+list.innerHTML="";
+
+curriculum[name].classes.forEach(c=>{
+
+let b=document.createElement("button");
+
+b.textContent=c;
+
+b.onclick=()=>selectClass(c);
+
+list.appendChild(b);
+
+});
+
+show("classes");
+
+}
+
+function selectClass(c){
+
+schoolClass=c;
+
+document.getElementById("classTitle").textContent=level+" — "+c;
+
+let list=document.getElementById("subjectList");
+
+list.innerHTML="";
+
+curriculum[level].subjects.forEach(s=>{
+
+let b=document.createElement("button");
+
+b.className="secondary";
+
+b.textContent=s+" 📖";
+
+b.onclick=()=>selectSubject(s);
+
+list.appendChild(b);
+
+});
+
+show("subjects");
+
+}
+
+function selectSubject(s){
+
+subject=s;
+
+document.getElementById("subjectTitle").textContent=s;
+
+let topics=lessonData[s]||[
+
+["Introduction to "+s,"Welcome to this subject. Study your class textbook and follow your teacher's NaCCA-aligned lessons. More detailed topic notes and exercises will be added to this subject."]
+
+];
+
+let list=document.getElementById("topicList");
+
+list.innerHTML="";
+
+topics.forEach((t,i)=>{
+
+let b=document.createElement("button");
+
+b.className="secondary";
+
+b.textContent=t[0];
+
+b.onclick=()=>openLesson(t);
+
+list.appendChild(b);
+
+});
+
+show("topics");
+
+}
+
+function openLesson(t){
+
+topic=t;
+
+document.getElementById("lessonTitle").textContent=t[0];
+
+document.getElementById("lessonContent").innerHTML="<h3>"+t[0]+"</h3><p>"+t[1]+"</p><p><b>Remember:</b> Read carefully, understand the examples and practise what you have learnt.</p>";
+
+show("lesson");
+
+}
+
+function startQuiz(){
+
+questionIndex=0;
+
+points=0;
+
+show("quiz");
+
+renderQuestion();
+
+}
+
+function renderQuestion(){
+
+let q=quizzes[questionIndex];
+
+document.getElementById("question").textContent="Question "+(questionIndex+1)+": "+q.q;
+
+document.getElementById("answers").innerHTML="";
+
+document.getElementById("feedback").textContent="";
+
+document.getElementById("next").classList.add("hidden");
+
+q.a.forEach((a,i)=>{
+
+let b=document.createElement("button");
+
+b.className="option";
+
+b.textContent=a;
+
+b.onclick=()=>{
+
+document.querySelectorAll("#answers button").forEach(x=>x.disabled=true);
+
+if(i===q.correct){
+
+points++;
+
+b.className="correct";
+
+document.getElementById("feedback").textContent="Correct! Well done. 🎉";
+
+}else{
+
+b.className="wrong";
+
+document.getElementById("feedback").textContent="Not quite. Correct answer: "+q.a[q.correct];
+
+}
+
+document.getElementById("next").classList.remove("hidden");
+
+};
+
+document.getElementById("answers").appendChild(b);
+
+});
+
+document.getElementById("score").textContent="Score: "+points+"/"+quizzes.length;
+
+}
+
+function nextQuestion(){
+
+questionIndex++;
+
+if(questionIndex<quizzes.length){
+
+renderQuestion();
+
+}else{
+
+document.getElementById("question").textContent="Quiz completed! 🎉";
+
+document.getElementById("answers").innerHTML="";
+
+document.getElementById("feedback").textContent="Your final score: "+points+" out of "+quizzes.length+".";
+
+document.getElementById("next").textContent="Try again";
+
+document.getElementById("next").onclick=()=>{
+
+document.getElementById("next").textContent="Next question →";
+
+document.getElementById("next").onclick=nextQuestion;
+
+startQuiz();
+
+};
+
+}
+
+}
+
+function showTutor(){show("tutor")}
+
+function askTutor(){
+
+let q=document.getElementById("tutorQuestion").value.trim();
+
+if(!q){alert("Please type a question first.");return;}
+
+document.getElementById("tutorReply").innerHTML="<p><b>Your question:</b> "+q.replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</p><p>Thank you! The live AI Tutor connection is coming in the next development stage.</p>";
 
 }
 
